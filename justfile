@@ -203,6 +203,12 @@ verify-catalog-localization environment='':
 verify-catalog-localization-infisical project_id *env_name:
   just _api-with-infisical "{{ project_id }}" "{{ env_name }}" "pnpm catalog:verify-localization"
 
+verify-catalog-shipping-coverage environment='':
+  just _api-with-env "pnpm catalog:verify-shipping-coverage" "{{ environment }}"
+
+verify-catalog-shipping-coverage-infisical project_id *env_name:
+  just _api-with-infisical "{{ project_id }}" "{{ env_name }}" "pnpm catalog:verify-shipping-coverage"
+
 db-clear environment='':
   just _api-with-env "pnpm db:clear" "{{ environment }}"
 
