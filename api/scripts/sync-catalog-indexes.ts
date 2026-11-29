@@ -3,6 +3,7 @@ import 'reflect-metadata';
 import { buildCatalogConfig } from '~/platform/config/catalog.config';
 import { CatalogMongoAccess } from '~/domains/product/infra/catalog/mongo/access/catalog-mongo.access';
 import { syncCatalogMongoIndexes } from '~/domains/product/infra/catalog/mongo/catalog-mongo-indexes';
+import { ensureAtlasSearchIndexes } from './catalog/ensure-atlas-search-indexes';
 
 async function runWithTimeout(
   label: string,
@@ -47,6 +48,16 @@ async function main(): Promise<void> {
   );
 
   try {
+    if (catalogConfig.searchDriver === 'atlas') {
+      console.log('Ensuring Atlas Search indexes');
+      await ensureAtlasSearchIndexes(catalogConfig, catalogMongoAccess);
+    }
+    else {
+      console.log(
+        `Skipping Atlas Search indexes for CATALOG_SEARCH_DRIVER=${catalogConfig.searchDriver}`,
+      );
+    }
+
     await syncCatalogMongoIndexes(catalogConfig, catalogMongoAccess);
     console.log('Catalog MongoDB indexes synced');
   }
