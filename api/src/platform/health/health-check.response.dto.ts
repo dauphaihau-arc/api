@@ -41,6 +41,22 @@ class HealthComponentsResponseDto {
   queue?: HealthComponentResponseDto;
 }
 
+/**
+ * Liveness answers from the process itself, so the payload carries no
+ * component breakdown. Browser clients call this route to wake a cold instance.
+ */
+export class HealthLiveResponseDto {
+  @ApiProperty({
+    enum: ['ok'],
+  })
+  status!: 'ok';
+
+  @ApiProperty({
+    format: 'date-time',
+  })
+  timestamp!: string;
+}
+
 export class HealthCheckResponseDto {
   @ApiProperty({
     enum: ['ok', 'error'],

@@ -182,6 +182,12 @@ curl -s http://localhost:3000/metrics | head
 curl -i http://localhost:3000/health/ready
 ```
 
+   Liveness answers without touching dependencies, so it is the cheapest signal:
+
+```bash
+curl -i http://localhost:3000/health/live
+```
+
 4. Confirm Prometheus sees the API:
 
 Open `http://localhost:9090/query` and run:

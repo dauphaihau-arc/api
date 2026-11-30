@@ -1122,6 +1122,29 @@
         ]
       }
     },
+    "/health/live": {
+      "get": {
+        "description": "Answers from the running process without checking dependencies. Safe for browser clients to call when waking a cold backend.",
+        "operationId": "Health_getLiveness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthLiveResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Check service liveness",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
     "/health": {
       "get": {
         "description": "Runs database, storage, and catalog connectivity checks.",
@@ -35043,6 +35066,25 @@
         },
         "required": [
           "removed"
+        ]
+      },
+      "HealthLiveResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "status",
+          "timestamp"
         ]
       },
       "HealthComponentResponseDto": {

@@ -73,7 +73,7 @@ Top-level structure:
 - **Sentry error tracking** - API and worker runtimes can report captured exceptions to Sentry when `SENTRY_DSN` is configured
 - **Provisioned observability stack** - Prometheus, Loki, Tempo, Grafana, and the OTEL collector are wired into the local Docker stack for reproducible troubleshooting
 - **Optimistic locking** - versioned entities reject stale concurrent writes against the latest persisted state
-- **Health checks** - dedicated health endpoints support local verification and runtime readiness monitoring
+- **Health checks** - dedicated liveness and readiness endpoints support local verification and runtime readiness monitoring. Browsers only call `/health/live`; `/health` and `/health/ready` stay for orchestrators
 - **Local-first infrastructure** - Docker Compose setup for Postgres, Redis, and MinIO keeps local development reproducible
 - **Seeded environments** - reference and demo datasets support repeatable local setup and demos
 
@@ -161,6 +161,7 @@ API docs are available after startup:
 - OpenAPI JSON: `http://localhost:3000/docs/openapi.json`
 - Prometheus metrics: `http://localhost:3000/metrics`
 - Bull Board: `http://localhost:3000/ops/queues`
+- Liveness probe: `http://localhost:3000/health/live`
 - Readiness probe: `http://localhost:3000/health/ready`
 - Grafana Explore logs: `http://localhost:3001/explore`
 

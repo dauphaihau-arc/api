@@ -19,6 +19,10 @@ export const API_GLOBAL_PREFIX_OPTIONS = {
       method: RequestMethod.GET,
     },
     {
+      path: 'health/live',
+      method: RequestMethod.GET,
+    },
+    {
       path: 'health/ready',
       method: RequestMethod.GET,
     },

@@ -11,14 +11,17 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
-import { RequestMethod, ValidationPipe } from '@nestjs/common';
+import { ValidationPipe } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { Test } from '@nestjs/testing';
 import { StorageService } from '~/integrations/storage/app/ports/storage.service';
 import { LocalFileStorageService } from '~/integrations/storage/infra/local-file-storage.service';
 import { validationExceptionFactory } from '~/platform/pipes/validation-exception.factory';
-import { API_GLOBAL_PREFIX } from '~/platform/http/api-global-prefix';
+import {
+  API_GLOBAL_PREFIX,
+  API_GLOBAL_PREFIX_OPTIONS,
+} from '~/platform/http/api-global-prefix';
 import { MikroOrmCategoryCommandRepository } from '~/domains/category/infra/mikro-orm-category-command.repository';
 import { CategoryIdentityGenerationInterceptor } from '~/domains/category/api/rest/category-identity-generation.interceptor';
 import { PermissionEntity } from '~/domains/auth/infra/persistence/entities/permission.entity';
@@ -180,11 +183,7 @@ async function main() {
     }),
   );
   app.setGlobalPrefix(PREFIX, {
-    exclude: [
-      { path: 'health', method: RequestMethod.GET },
-      { path: 'health/ready', method: RequestMethod.GET },
-      { path: 'metrics', method: RequestMethod.GET },
-    ],
+    exclude: API_GLOBAL_PREFIX_OPTIONS.exclude,
   });
   app.useGlobalInterceptors(new CategoryIdentityGenerationInterceptor());
   await app.listen(PORT);
