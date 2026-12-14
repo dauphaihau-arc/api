@@ -72,9 +72,12 @@ GitHub Packages (`https://npm.pkg.github.com`). The package ships one file,
   by hand. Patch: descriptions or examples only. Minor: additive (new optional
   field, new endpoint). Major: breaking changes or a newly `required` field.
 - Publishing happens in CI from `.github/workflows/publish-api-spec.yml`.
-  `production` publishes the manifest version under `latest`. An
+  - `production` publishes the manifest version under `latest` and dispatches the
+  web contract-update workflow after a successful stable publish. An
   `integration/<feature>` branch publishes a prerelease under a per-feature
-  dist-tag; task branches never publish. The workflow fails when the manifest
+  dist-tag; task branches never publish. Stable dispatch requires the
+  `WEB_CONTRACT_DISPATCH_TOKEN` secret in the API repository; the web repository
+  retains its daily schedule as a fallback. The workflow fails when the manifest
   version is already published, so merging without a version bump is a
   deliberate failure, not a silent republish.
 - On an integration branch, `packages/api-spec/package.json` carries the target

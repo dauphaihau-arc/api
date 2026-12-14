@@ -329,3 +329,17 @@ jobs:
             echo "- Version: \`${VERSION}\`"
             echo "- Dist-tag: \`${TAG}\`"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Dispatch web contract update
+        if: steps.release.outputs.channel == 'stable' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.WEB_CONTRACT_DISPATCH_TOKEN }}
+          CONTRACT_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh api --method POST repos/dauphaihau-arc/web/dispatches \
+               -f event_type=api-spec-published \
+               -f "client_payload[version]=${CONTRACT_VERSION}"; then
+            echo "Dispatched api-spec-published (${CONTRACT_VERSION}) to dauphaihau-arc/web."
+          else
+            echo "::warning::Published ${CONTRACT_VERSION}, but could not dispatch dauphaihau-arc/web. The scheduled poll will pick it up."
+          fi
