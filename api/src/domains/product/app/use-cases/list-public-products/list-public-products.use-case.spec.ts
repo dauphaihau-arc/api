@@ -640,7 +640,7 @@ describe('ListPublicProductsUseCase', function () {
 
       return null;
     });
-    categoryRepository.findAllByParentId.mockImplementation(async (parentId: string) => {
+    categoryRepository.findAllByParentId.mockImplementation(async (parentId?: string) => {
       if (parentId === 'shoes-category') {
         return [
           {
@@ -714,7 +714,7 @@ describe('ListPublicProductsUseCase', function () {
 
       return null;
     });
-    categoryRepository.findAllByParentId.mockImplementation(async (parentId: string) => {
+    categoryRepository.findAllByParentId.mockImplementation(async (parentId?: string) => {
       if (parentId === 'shoes-category') {
         return [
           {
