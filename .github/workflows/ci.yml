@@ -100,11 +100,17 @@ jobs:
             exit 1
           fi
           # Universal Auth: exchange the long-lived client credentials for a short-lived token.
-          export INFISICAL_TOKEN="$(npx --yes @infisical/cli@0.43.84 login \
+          # Plain assignment (not `export VAR=$(...)`) so a failed login aborts under `set -e`.
+          INFISICAL_TOKEN="$(npx --yes @infisical/cli@0.43.84 login \
             --method=universal-auth \
             --client-id="${INFISICAL_CLIENT_ID}" \
             --client-secret="${INFISICAL_CLIENT_SECRET}" \
             --silent --plain)"
+          if [ -z "${INFISICAL_TOKEN}" ]; then
+            echo "::error::Infisical Universal Auth login returned an empty token"
+            exit 1
+          fi
+          export INFISICAL_TOKEN
           # Same image that is about to be deployed, different entrypoint.
           # DATABASE_URL comes from Infisical and is forwarded into the container.
           npx --yes @infisical/cli@0.43.84 run \
