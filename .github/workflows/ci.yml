@@ -91,19 +91,25 @@ jobs:
       - name: Run database migrations
         timeout-minutes: 15
         env:
-          INFISICAL_TOKEN: ${{ secrets.INFISICAL_TOKEN }}
+          INFISICAL_CLIENT_ID: ${{ secrets.INFISICAL_CLIENT_ID }}
+          INFISICAL_CLIENT_SECRET: ${{ secrets.INFISICAL_CLIENT_SECRET }}
           INFISICAL_PROJECT_ID: ${{ vars.INFISICAL_PROJECT_ID || secrets.INFISICAL_PROJECT_ID }}
         run: |
-          if [ -z "${INFISICAL_TOKEN}" ] || [ -z "${INFISICAL_PROJECT_ID}" ]; then
-            echo "::error::INFISICAL_TOKEN secret and INFISICAL_PROJECT_ID value are required"
+          if [ -z "${INFISICAL_CLIENT_ID}" ] || [ -z "${INFISICAL_CLIENT_SECRET}" ] || [ -z "${INFISICAL_PROJECT_ID}" ]; then
+            echo "::error::INFISICAL_CLIENT_ID, INFISICAL_CLIENT_SECRET and INFISICAL_PROJECT_ID are required"
             exit 1
           fi
+          # Universal Auth: exchange the long-lived client credentials for a short-lived token.
+          export INFISICAL_TOKEN="$(npx --yes @infisical/cli@0.43.84 login \
+            --method=universal-auth \
+            --client-id="${INFISICAL_CLIENT_ID}" \
+            --client-secret="${INFISICAL_CLIENT_SECRET}" \
+            --silent --plain)"
           # Same image that is about to be deployed, different entrypoint.
           # DATABASE_URL comes from Infisical and is forwarded into the container.
           npx --yes @infisical/cli@0.43.84 run \
             --projectId="${INFISICAL_PROJECT_ID}" \
             --env=prod \
-            --token="${INFISICAL_TOKEN}" \
             -- docker run --rm \
               -e DATABASE_URL \
               "ghcr.io/dauphaihau-arc/api:${GITHUB_SHA}" \

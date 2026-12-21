@@ -39,9 +39,10 @@ command so local stacks still migrate on start.
    `sh -lc '…'` fails with `Exited with status 127`. Set the health check path to `/health`.
 4. **Deploy hook** — service *Settings* → *Deploy Hook* → store the URL as the GitHub repo
    secret `RENDER_DEPLOY_HOOK_URL`.
-5. **Infisical access for CI** — store a machine-identity token as the GitHub repo secret
-   `INFISICAL_TOKEN` and the project id as `INFISICAL_PROJECT_ID` (repository variable or
-   secret — the workflow reads either). The migrate
+5. **Infisical access for CI** — store the Universal Auth machine-identity client
+   credentials as the GitHub repo secrets `INFISICAL_CLIENT_ID` and
+   `INFISICAL_CLIENT_SECRET`, and the project id as `INFISICAL_PROJECT_ID` (repository
+   variable or secret — the workflow reads either). The migrate
    step resolves `DATABASE_URL` from the `prod` environment of that project, so the database
    URL is never duplicated into GitHub: one source (Infisical) feeds both Render's runtime env
    and the CI migration step.
@@ -65,8 +66,8 @@ Render has no Git connection to this service, so `autoDeployTrigger` no longer a
 - **One migration per release.** `concurrency` cancels superseded pull-request runs but never
   a `production` run, and the `publish-image` job is serialised by its own group.
 - **One source for the database URL.** Infisical `prod` feeds both Render's runtime env and the
-  CI migrate step; only `INFISICAL_TOKEN` (read-only machine identity) lives in GitHub. Rotate
-  the Neon credential in Infisical only.
+  CI migrate step; only the Universal Auth client credentials (read-only machine identity)
+  live in GitHub. Rotate the Neon credential in Infisical only.
 - **CI needs network access to Infisical and Neon.** The migrate step runs on a GitHub runner,
   so the database must accept external connections and `DATABASE_URL` must carry
   `sslmode=require`.
@@ -82,10 +83,10 @@ Render has no Git connection to this service, so `autoDeployTrigger` no longer a
 
 ## Diagnostics
 
-- `INFISICAL_TOKEN secret and INFISICAL_PROJECT_ID value are required` → configure them
-  (step 5); nothing was deployed.
-- `infisical run` fails with 401/403 → the machine identity is expired or lacks read access to
-  the `prod` environment.
+- `INFISICAL_CLIENT_ID, INFISICAL_CLIENT_SECRET and INFISICAL_PROJECT_ID are required` →
+  configure them (step 5); nothing was deployed.
+- `infisical login` or `infisical run` fails with 401/403 → the client secret is expired or
+  revoked, or the machine identity lacks read access to the `prod` environment.
 - Migrate step fails → Render is not triggered, the running deploy keeps serving; fix and
   re-run the job. Past this point the database may already be migrated: check
   `mikro_orm_migrations` before re-running.
