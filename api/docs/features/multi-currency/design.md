@@ -233,7 +233,7 @@ Operational knobs:
 Money invariants for every currency path (rationale in [ADR-013](../../adrs/013-money-precision-model.md)):
 
 - Stored money is an integer count of minor units. `Decimal` is used inside calculations only and never appears in a DTO, entity, response, or port.
-- Currency precision comes from the explicit table in `platform/money/currency-precision.ts`, cross-checked against CLDR for every accepted currency. Enabling a currency requires declaring its exponent.
+- Currency precision comes from the explicit table in `platform/money/currency-precision.ts`, cross-checked against stable CLDR minor-unit data, with HUF and IDR asserted explicitly because newer ICU display data rounds them to whole units. Enabling a currency requires declaring its exponent.
 - `platform/money/money.toMinorUnits` is the only place a decimal becomes minor units, and `RoundingPolicyService` owns the mode and granularity decision.
 - The default rounding mode is `half_up`, which is symmetric on negative amounts.
 - Rounding is per calculated amount, not per displayed total: line amounts are rounded to minor units and totals are summed from those minor units.
