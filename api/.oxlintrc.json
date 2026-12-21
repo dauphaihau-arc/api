@@ -1,0 +1,419 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "**/.nuxt/**",
+    "**/.output/**",
+    "**/.vercel/**",
+    "**/build/**",
+    "eslint.config.mjs",
+    "database/migrations/**/*.ts"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "**/*.{js,mjs,cjs,jsx}"
+      ],
+      "rules": {
+        "constructor-super": "error",
+        "for-direction": "error",
+        "getter-return": "error",
+        "no-async-promise-executor": "error",
+        "no-case-declarations": "error",
+        "no-class-assign": "error",
+        "no-compare-neg-zero": "error",
+        "no-cond-assign": "error",
+        "no-const-assign": "error",
+        "no-constant-binary-expression": "error",
+        "no-constant-condition": "error",
+        "no-control-regex": "error",
+        "no-debugger": "error",
+        "no-delete-var": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-else-if": "error",
+        "no-dupe-keys": "error",
+        "no-duplicate-case": "error",
+        "no-empty": "error",
+        "no-empty-character-class": "error",
+        "no-empty-pattern": "error",
+        "no-empty-static-block": "error",
+        "no-ex-assign": "error",
+        "no-extra-boolean-cast": "error",
+        "no-fallthrough": "error",
+        "no-func-assign": "error",
+        "no-global-assign": "error",
+        "no-import-assign": "error",
+        "no-invalid-regexp": "error",
+        "no-irregular-whitespace": "error",
+        "no-loss-of-precision": "error",
+        "no-misleading-character-class": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-nonoctal-decimal-escape": "error",
+        "no-obj-calls": "error",
+        "no-prototype-builtins": "error",
+        "no-redeclare": "error",
+        "no-regex-spaces": "error",
+        "no-self-assign": "error",
+        "no-setter-return": "error",
+        "no-shadow-restricted-names": "error",
+        "no-sparse-arrays": "error",
+        "no-this-before-super": "error",
+        "no-unassigned-vars": "error",
+        "no-unexpected-multiline": "error",
+        "no-unreachable": "error",
+        "no-unsafe-finally": "error",
+        "no-unsafe-negation": "error",
+        "no-unsafe-optional-chaining": "error",
+        "no-unused-labels": "error",
+        "no-unused-private-class-members": "error",
+        "no-unused-vars": "error",
+        "no-useless-backreference": "error",
+        "no-useless-catch": "error",
+        "no-useless-escape": "error",
+        "no-with": "error",
+        "preserve-caught-error": "error",
+        "require-yield": "error",
+        "use-isnan": "error",
+        "valid-typeof": "error"
+      }
+    },
+    {
+      "files": [
+        "**/*.{js,mjs,cjs,jsx,ts,tsx}"
+      ],
+      "env": {
+        "node": true
+      },
+      "globals": {
+        "AsyncDisposableStack": "readonly",
+        "DisposableStack": "readonly",
+        "SuppressedError": "readonly"
+      }
+    },
+    {
+      "files": [
+        "**/*.{ts,tsx}",
+        "**/*.tsx"
+      ],
+      "rules": {
+        "id-length": [
+          "warn",
+          {
+            "min": 2,
+            "exceptions": [
+              "i",
+              "j",
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "id-denylist": [
+          "warn",
+          "foo",
+          "bar",
+          "baz",
+          "tmp",
+          "arr",
+          "obj",
+          "data"
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.{js,mjs,cjs,jsx,ts,tsx}"
+      ],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 400
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "max-lines-per-function": [
+          "warn",
+          {
+            "max": 500
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.test.{ts,js}",
+        "**/__tests__/**/*.{ts,js}"
+      ],
+      "rules": {
+        "max-lines": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "constructor-super": "off",
+        "getter-return": "off",
+        "no-class-assign": "off",
+        "no-const-assign": "off",
+        "no-dupe-class-members": "off",
+        "no-dupe-keys": "off",
+        "no-func-assign": "off",
+        "no-import-assign": "off",
+        "no-new-native-nonconstructor": "off",
+        "no-obj-calls": "off",
+        "no-redeclare": "off",
+        "no-setter-return": "off",
+        "no-this-before-super": "off",
+        "no-unreachable": "off",
+        "no-unsafe-negation": "off",
+        "no-var": "error",
+        "no-with": "off",
+        "prefer-const": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error",
+        "no-array-constructor": "error",
+        "no-unused-expressions": "error",
+        "no-unused-vars": [
+          "error",
+          {
+            "varsIgnorePattern": "^_",
+            "argsIgnorePattern": "^_",
+            "ignoreRestSiblings": true
+          }
+        ],
+        "typescript/ban-ts-comment": "error",
+        "typescript/no-duplicate-enum-values": "error",
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-extra-non-null-assertion": "error",
+        "typescript/no-misused-new": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-non-null-asserted-optional-chain": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-this-alias": "error",
+        "typescript/no-unnecessary-type-constraint": "error",
+        "typescript/no-unsafe-declaration-merging": "error",
+        "typescript/no-unsafe-function-type": "error",
+        "typescript/no-wrapper-object-types": "error",
+        "typescript/prefer-as-const": "error",
+        "typescript/prefer-namespace-keyword": "error",
+        "typescript/triple-slash-reference": "error",
+        "no-shadow": "error",
+        "typescript/no-import-type-side-effects": "error",
+        "typescript/consistent-type-imports": "error",
+        "typescript/explicit-function-return-type": "error"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "eslint.config.*",
+        "**/configs/**/*.ts",
+        "**/scripts/**/*.ts"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "off"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "**/*.ts"
+      ],
+      "rules": {
+        "id-length": "off",
+        "id-denylist": [
+          "warn",
+          "tmp"
+        ],
+        "typescript/explicit-function-return-type": "off",
+        "typescript/no-explicit-any": "off",
+        "typescript/no-floating-promises": "warn",
+        "typescript/no-unsafe-argument": "warn",
+        "typescript/consistent-type-imports": "off",
+        "@stylistic/comma-dangle": [
+          "error",
+          "always-multiline"
+        ]
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "test/performance/**/*.js"
+      ],
+      "globals": {
+        "__ENV": "readonly",
+        "__ITER": "readonly",
+        "__VU": "readonly",
+        "open": "readonly"
+      },
+      "rules": {
+        "@stylistic/comma-dangle": [
+          "error",
+          "always-multiline"
+        ]
+      }
+    }
+  ],
+  "jsPlugins": [
+    "@stylistic/eslint-plugin",
+    "eslint-plugin-check-file"
+  ],
+  "rules": {
+    "@stylistic/function-call-spacing": "error",
+    "@stylistic/space-before-function-paren": [
+      "error",
+      {
+        "anonymous": "always",
+        "named": "never",
+        "asyncArrow": "always"
+      }
+    ],
+    "@stylistic/space-in-parens": [
+      "error",
+      "never"
+    ],
+    "@stylistic/no-mixed-spaces-and-tabs": "error",
+    "@stylistic/object-curly-spacing": [
+      "error",
+      "always"
+    ],
+    "@stylistic/no-whitespace-before-property": "error",
+    "@stylistic/no-multi-spaces": "error",
+    "@stylistic/type-generic-spacing": "error",
+    "@stylistic/semi": [
+      "error",
+      "always",
+      {
+        "omitLastInOneLineBlock": true,
+        "omitLastInOneLineClassBody": true
+      }
+    ],
+    "@stylistic/indent": [
+      "error",
+      2,
+      {
+        "SwitchCase": 1
+      }
+    ],
+    "@stylistic/comma-dangle": [
+      "error",
+      {
+        "arrays": "always-multiline",
+        "objects": "always-multiline",
+        "imports": "never",
+        "exports": "never",
+        "functions": "never"
+      }
+    ],
+    "@stylistic/object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "minProperties": 4,
+        "consistent": true
+      }
+    ],
+    "@stylistic/object-property-newline": [
+      "error",
+      {
+        "allowAllPropertiesOnSameLine": true
+      }
+    ],
+    "@stylistic/quotes": [
+      "error",
+      "single"
+    ],
+    "@stylistic/quote-props": [
+      "error",
+      "as-needed"
+    ],
+    "@stylistic/new-parens": "error",
+    "@stylistic/brace-style": [
+      "error",
+      "stroustrup",
+      {
+        "allowSingleLine": true
+      }
+    ],
+    "@stylistic/multiline-ternary": [
+      "error",
+      "always-multiline"
+    ],
+    "@stylistic/no-mixed-operators": "error",
+    "@stylistic/operator-linebreak": [
+      "error",
+      "after",
+      {
+        "overrides": {
+          "?": "before",
+          "|": "before",
+          ":": "before",
+          "||": "before",
+          "&&": "before"
+        }
+      }
+    ],
+    "@stylistic/dot-location": [
+      "error",
+      "property"
+    ],
+    "@stylistic/no-multiple-empty-lines": [
+      "error",
+      {
+        "max": 2,
+        "maxEOF": 0
+      }
+    ],
+    "@stylistic/no-floating-decimal": "error",
+    "@stylistic/no-tabs": "off",
+    "@stylistic/max-statements-per-line": [
+      "error",
+      {
+        "max": 1
+      }
+    ],
+    "@stylistic/one-var-declaration-per-line": [
+      "error",
+      "initializations"
+    ],
+    "check-file/filename-naming-convention": [
+      "error",
+      {
+        "**/*": "KEBAB_CASE"
+      },
+      {
+        "ignoreMiddleExtensions": true
+      }
+    ]
+  }
+}

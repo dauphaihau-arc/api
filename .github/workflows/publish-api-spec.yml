@@ -50,7 +50,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 22.0.0
+          node-version: 22.12.0
           registry-url: https://npm.pkg.github.com
           scope: "@dauphaihau-arc"
           cache: pnpm
