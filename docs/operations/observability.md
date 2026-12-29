@@ -14,6 +14,8 @@ The local stack is configured for the three main signals:
 
 Grafana is available at `http://localhost:3001` with `admin` / `admin`.
 
+Published flow diagram: [Observability Flow — Arc API](https://dauphaihau-arc.github.io/arc/observability-flow.html).
+
 ## Runtime Modes
 
 There are two supported local modes.
