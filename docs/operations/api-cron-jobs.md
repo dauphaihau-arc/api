@@ -93,21 +93,26 @@ Ticks are safe to overlap:
 
 ## Cloudflare Workers
 
-Both crons are standalone Workers under [`apps/api/cloudflare/`](../../cloudflare):
+Both crons are standalone Workers in the ops repo
+[`arc-ops`](https://github.com/dauphaihau-arc/arc-ops). They moved out of
+`apps/api/cloudflare/`; Cloudflare Worker names, routes, schedules, and secrets
+are unchanged.
 
 | Worker | Schedule | Destination |
 | --- | --- | --- |
 | `fx-sync-cron` | `0 * * * *` | `/v1/internal/jobs/fx-sync` |
 | `outbox-drain-cron` | `*/5 * * * *` | `/v1/internal/jobs/drain` |
 
+Worker directories: `workers/fx-sync-cron` and `workers/outbox-drain-cron` in that repo.
 Each Worker stores its URL and secret with Wrangler:
 
 ```bash
-cd apps/api/cloudflare/outbox-drain-cron
+git clone https://github.com/dauphaihau-arc/arc-ops.git
+cd arc-ops/workers/outbox-drain-cron
 npm install
-npx wrangler login
-npx wrangler secret put DRAIN_URL
-npx wrangler secret put OUTBOX_DRAIN_TRIGGER_SECRET
+npx cf auth login
+npx cf workers secrets update DRAIN_URL --worker arc-outbox-drain-cron
+npx cf workers secrets update OUTBOX_DRAIN_TRIGGER_SECRET --worker arc-outbox-drain-cron
 npm run deploy
 ```
 
