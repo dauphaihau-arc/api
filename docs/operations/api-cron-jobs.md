@@ -110,9 +110,9 @@ Each Worker stores its URL and secret with Wrangler:
 git clone https://github.com/dauphaihau-arc/arc-ops.git
 cd arc-ops/workers/outbox-drain-cron
 npm install
-npx wrangler login
-npx wrangler secret put DRAIN_URL
-npx wrangler secret put OUTBOX_DRAIN_TRIGGER_SECRET
+npx cf auth login
+npx cf workers secrets update DRAIN_URL --worker arc-outbox-drain-cron
+npx cf workers secrets update OUTBOX_DRAIN_TRIGGER_SECRET --worker arc-outbox-drain-cron
 npm run deploy
 ```
 
