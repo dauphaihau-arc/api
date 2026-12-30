@@ -65,7 +65,7 @@ Top-level structure:
 - **Structured persistence** - MikroORM handles relational persistence with explicit migrations and repeatable seed flows
 - **Polyglot persistence for catalog read models** - the primary transactional system persists to PostgreSQL, while the product catalog can be projected into MongoDB for Atlas Search-backed storefront queries and recommendations
 - **Dedicated worker process** - the app includes a separate worker entrypoint for BullMQ jobs, outbox processing, and scheduled tasks
-- **External cron Workers** - the Cloudflare Workers for FX sync and outbox drain live in the separate [`arc-ops`](https://github.com/dauphaihau-arc/arc-ops) repo (`workers/fx-sync-cron`, `workers/outbox-drain-cron`); see [`docs/operations/api-cron-jobs.md`](docs/operations/api-cron-jobs.md)
+- **External cron Workers** - the Cloudflare Workers for FX sync and outbox drain live in the separate [`ops`](https://github.com/dauphaihau-arc/ops) repo (`workers/fx-sync-cron`, `workers/outbox-drain-cron`); see [`docs/operations/api-cron-jobs.md`](docs/operations/api-cron-jobs.md)
 - **Audit logging** - high-value product mutations can be persisted with actor and request metadata for business traceability
 - **Structured logging with correlation IDs** - request and error logs include request and actor context to make API and async flows traceable across the system
 - **Prometheus metrics and runtime instrumentation** - the API exposes `/metrics` and records HTTP, PostgreSQL, Redis, BullMQ, and process-level signals for local monitoring and alert-oriented dashboards
